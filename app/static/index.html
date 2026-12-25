@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find weight, carton and quantity mistakes in shipment papers before the goods leave.">
+<title>CleanLading</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="brand"><svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2h22v18L14 30 3 20z" fill="#fff"/><path d="M8 9h12M8 15h12" stroke="#a32e1b" stroke-width="2.5"/></svg>CleanLading</span>
+    <button type="button" id="again" class="on-red" hidden>Check another shipment</button>
+  </div>
+</header>
+
+<main id="start">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Find the paper mistake before the ship sails.</h1>
+      <p>CleanLading compares weights, cartons and quantities across your shipment papers and shows every difference.</p>
+    </div>
+  </div>
+  <div class="wrap lift">
+    <form id="upload" class="card" aria-labelledby="add">
+      <h2 id="add">Add the three papers</h2>
+      <div class="slots" id="slots"></div>
+      <div class="foot">
+        <span class="small">PDF or Excel. One Excel file with several sheets works too. Files are checked on this computer and not saved.</span>
+        <button type="submit" class="dark" id="check">Check papers</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+    <section class="try" aria-labelledby="try">
+      <h2 id="try">No papers ready? Try a made-up shipment:</h2>
+      <div id="samples"></div>
+    </section>
+  </div>
+</main>
+
+<main id="report" class="wrap" hidden>
+  <div class="head">
+    <div>
+      <h1 id="summary" tabindex="-1"></h1>
+      <p id="counts" class="small"></p>
+    </div>
+    <div class="actions">
+      <button type="button" class="dark" id="copy">Copy correction list</button>
+      <button type="button" class="line" id="print">Print</button>
+    </div>
+  </div>
+  <p id="note" role="status"></p>
+  <ul id="file-problems"></ul>
+  <div class="columns">
+    <div id="findings"></div>
+    <section id="detail" aria-label="Comparison" aria-live="polite">
+      <div class="figures-box">
+        <h2 id="d-title"></h2>
+        <div id="figures"></div>
+        <p id="d-message"></p>
+        <p id="d-fix"></p>
+      </div>
+      <div id="pages"></div>
+    </section>
+  </div>
+  <div id="print-list"></div>
+</main>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

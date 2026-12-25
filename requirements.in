@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+pdfplumber
+reportlab
+httpx
+openpyxl
+xlrd
+defusedxml
